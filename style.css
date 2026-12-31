@@ -1,0 +1,414 @@
+/* Стили демо-сайта. */
+
+:root {
+  --accent: #1a1a2e;
+  --accent-2: #16213e;
+  --bg: #ffffff;
+  --text: #212121;
+  --muted: #5f6368;
+  --line: #e0e0e0;
+  --wa: #25d366;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  padding-bottom: 80px; /* место под фиксированную кнопку WhatsApp */
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1 {
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(24px, 3.5vw, 36px);
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+section {
+  padding: 56px 0;
+  scroll-margin-top: 76px; /* липкая шапка ~60px + запас */
+}
+
+.section-note {
+  color: var(--muted);
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--accent);
+  color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 60px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 19px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: #cfd6e4;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav a:hover {
+  color: #fff;
+}
+
+.header-phone {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+/* ---------- Hero ---------- */
+
+#hero {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 60%, #0f3460 100%);
+  color: #fff;
+  padding: 80px 0;
+}
+
+#hero .hero-sub {
+  font-size: clamp(17px, 2vw, 21px);
+  color: #cfd6e4;
+  max-width: 620px;
+  margin: 18px 0 32px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 15px 30px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #ffd166;
+  color: var(--accent);
+}
+
+/* ---------- Cards (виды потолков) ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.card h3,
+.card p {
+  padding: 0 18px;
+}
+
+.card h3 {
+  padding-top: 16px;
+}
+
+.card p {
+  padding-bottom: 18px;
+}
+
+.photo-placeholder {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card:nth-child(1) .photo-placeholder { background: linear-gradient(135deg, #667eea, #764ba2); }
+.card:nth-child(2) .photo-placeholder { background: linear-gradient(135deg, #bdc3c7, #7f8c8d); }
+.card:nth-child(3) .photo-placeholder { background: linear-gradient(135deg, #f5af19, #f12711); }
+.card:nth-child(4) .photo-placeholder { background: linear-gradient(135deg, #0f2027, #2c5364); }
+.card:nth-child(5) .photo-placeholder { background: linear-gradient(135deg, #41295a, #2f0743); }
+
+/* ---------- Prices ---------- */
+
+#prices {
+  background: #f7f8fa;
+}
+
+.price-list {
+  max-width: 720px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+}
+
+.price {
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+/* ---------- Steps ---------- */
+
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.step {
+  position: relative;
+  padding-left: 56px;
+}
+
+.step-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* ---------- Trust ---------- */
+
+#trust {
+  background: var(--accent);
+  color: #fff;
+}
+
+#trust h3 {
+  color: #ffd166;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.trust-item p {
+  color: #cfd6e4;
+  font-size: 16px;
+}
+
+/* ---------- Contact form ---------- */
+
+.contact-form {
+  display: grid;
+  gap: 18px;
+  max-width: 480px;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.contact-form input,
+.contact-form select {
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 17px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.contact-form input:focus,
+.contact-form select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.form-success {
+  display: none;
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: #e6f7ec;
+  border: 1px solid #b2e5c6;
+  border-radius: var(--radius);
+  color: #137333;
+  font-weight: 600;
+  max-width: 480px;
+}
+
+.form-success.visible {
+  display: block;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: #f1f3f4;
+  padding: 32px 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.site-footer a {
+  color: var(--accent);
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* ---------- WhatsApp FAB ---------- */
+
+.wa-fab {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 60;
+  background: var(--wa);
+  color: #0b2e1a; /* тёмный текст на зелёном — контраст AA (белый на #25d366 даёт 1.9:1) */
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.wa-fab:hover {
+  opacity: 0.92;
+}
+
+/* ---------- Десктоп ---------- */
+
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .trust-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  section {
+    padding: 72px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    display: none;
+  }
+
+  .header-inner {
+    justify-content: space-between;
+  }
+}
